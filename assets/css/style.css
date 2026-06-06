@@ -1,0 +1,139 @@
+/* LIGHT THEME (LINE Style) */
+[data-theme="light"] {
+    --bg-color: #f4f5f7;
+    --card-bg: #ffffff;
+    --text-color: #111111;
+    --nav-bg: #06C755; /* LINE Green */
+    --line-primary: #06C755;
+    --line-light: #edfee9;
+    --line-total-bg: #22c064;
+    --border-color: #dee2e6;
+}
+
+/* DARK THEME (LINE Dark Style) */
+[data-theme="dark"] {
+    --bg-color: #191919;
+    --card-bg: #242424;
+    --text-color: #f5f5f5;
+    --nav-bg: #1e1e1e;
+    --line-primary: #06C755;
+    --line-light: #1c2e1b;
+    --line-total-bg: #1b4d2e;
+    --border-color: #383838;
+}
+
+body {
+padding-bottom: 75px; /* กันบาร์ล่างบังเนื้อหา */
+    font-family: 'Kanit', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.card {
+    background-color: var(--card-bg) !important;
+    color: var(--text-color);
+    border: 1px solid var(--border-color) !important;
+}
+
+.navbar {
+    background-color: var(--nav-bg) !important;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background-color: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1030;
+    padding-bottom: calc(env(safe-area-inset-bottom) * 0.4); /* ซัพพอร์ตติ่งหน้าจอ iPhone */
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.bottom-nav .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #8e8e93; /* สีเทามาตรฐานเมนูไลน์ขณะที่ยังไม่ได้กด */
+    font-size: 11px;
+    cursor: pointer;
+    flex: 1;
+    height: 100%;
+    gap: 1px;
+    transition: color 0.15s ease;
+}
+
+/* จัดขนาดไอคอนสไตล์ Flaticon ให้สมดุล */
+.bottom-nav .nav-item i {
+    font-size: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 26px;
+}
+
+/* เมื่อกดเลือกแท็บเมนู บังคับให้เป็นสีเขียว LINE เสมอทั้งสองโหมด */
+.bottom-nav .nav-item.active {
+    color: #06C755 !important;
+}
+
+.table {
+    color: var(--text-color) !important;
+}
+
+.table th, .table td {
+    border-color: var(--border-color) !important;
+}
+
+
+.text-line-green {
+    color: var(--line-primary) !important;
+}
+
+.btn-line-primary {
+    background-color: var(--line-primary);
+    color: white;
+    border: none;
+}
+.btn-line-primary:hover {
+    background-color: #05b04b;
+    color: white;
+}
+
+.btn-line-success {
+    background-color: #00b900;
+    color: white;
+    border: none;
+}
+
+.bg-line-light {
+    background-color: var(--line-light) !important;
+}
+
+.bg-line-total {
+    background-color: var(--line-total-bg) !important;
+}
+
+.nav-pills .nav-link.active {
+    background-color: var(--line-primary) !important;
+}
+.nav-pills .nav-link {
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    margin: 0 2px;
+}
+
+/* ปรับแต่งเพื่อให้สไตล์ดูคล้ายหน้าจอแชทหรือ Mobile-first */
+@media (max-width: 576px) {
+    body {
+        font-size: 14px;
+    }
+}
